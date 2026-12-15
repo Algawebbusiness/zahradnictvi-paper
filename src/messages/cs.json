@@ -36,7 +36,9 @@
 		"orders": "Objednávky",
 		"addresses": "Adresy",
 		"settings": "Nastavení",
-		"signOut": "Odhlásit se"
+		"signOut": "Odhlásit se",
+		"openMenu": "Otevřít menu",
+		"navigationMenu": "Navigační menu"
 	},
 	"auth": {
 		"welcomeBack": "Vítejte zpět",
@@ -80,7 +82,10 @@
 		"passwordMinPlaceholder": "Minimálně 8 znaků…",
 		"reenterPassword": "Zadejte heslo znovu",
 		"hidePassword": "Skrýt heslo",
-		"showPassword": "Zobrazit heslo"
+		"showPassword": "Zobrazit heslo",
+		"passwordMismatch": "Hesla se neshodují",
+		"accountExists": "Účet s tímto e-mailem již existuje. Přihlaste se.",
+		"failedCreateAccount": "Nepodařilo se vytvořit účet"
 	},
 	"cart": {
 		"yourBag": "Váš košík",
@@ -118,23 +123,34 @@
 		"allProducts": "Všechny produkty",
 		"browseAll": "Zobrazit vše",
 		"filters": "Filtry",
-		"sortBy": "Řadit podle",
+		"sortBy": "Řadit",
 		"price": "Cena",
+		"priceRange": "Cenové rozmezí",
+		"priceLowToHigh": "Cena: od nejnižší",
+		"priceHighToLow": "Cena: od nejvyšší",
 		"name": "Název",
 		"newest": "Nejnovější",
+		"featured": "Doporučené",
+		"bestSelling": "Nejprodávanější",
 		"category": "Kategorie",
+		"color": "Barva",
+		"size": "Velikost",
 		"collection": "Kolekce",
 		"noProductsFound": "Žádné produkty nenalezeny",
 		"products": "Produkty",
+		"productCount": "{count, plural, one {# produkt} few {# produkty} other {# produktů}}",
 		"productList": "Seznam produktů",
 		"allProductsDescription": "Objevte naši kompletní kolekci prémiových produktů.",
-		"home": "Domů"
+		"home": "Domů",
+		"clearAllFilters": "Zrušit všechny filtry ({count})",
+		"clearAll": "Zrušit vše",
+		"removeFilter": "Odebrat filtr {value}"
 	},
 	"search": {
 		"placeholder": "Hledat produkty...",
-		"resultsFor": "Výsledky pro \u201E{query}\u201C",
+		"resultsFor": "Výsledky pro „{query}“",
 		"productsFound": "{count, plural, one {# produkt} few {# produkty} other {# produktů}} nalezeno",
-		"noResults": "Žádné výsledky pro \u201E{query}\u201C",
+		"noResults": "Žádné výsledky pro „{query}“",
 		"noResultsDescription": "Nepodařilo se najít žádné produkty odpovídající vašemu hledání. Zkuste jiný výraz nebo procházejte naše kategorie.",
 		"browseAll": "Zobrazit všechny produkty",
 		"goToHomepage": "Přejít na hlavní stránku"
@@ -358,126 +374,39 @@
 		"careers": "Kariéra",
 		"press": "Média"
 	},
+	"blog": {
+		"title": "Blog",
+		"subtitle": "Nejnovější články a novinky z našeho obchodu.",
+		"readMore": "Číst dále",
+		"publishedOn": "Publikováno {date}",
+		"by": "od {author}",
+		"noPosts": "Zatím žádné články.",
+		"noPostsDescription": "Zkuste se vrátit později.",
+		"backToBlog": "Zpět na blog",
+		"home": "Domů"
+	},
+	"oauth": {
+		"authorizationError": "Chyba autorizace",
+		"contactDeveloper": "Pokud si myslíte, že jde o chybu, kontaktujte vývojáře aplikace.",
+		"authorize": "Autorizovat {client}",
+		"wantsAccess": "{client} chce přistoupit k vašemu účtu",
+		"willBeAbleTo": "Tato aplikace bude moci:",
+		"email": "E-mail",
+		"password": "Heslo",
+		"signInAuthorize": "Přihlásit se a autorizovat",
+		"byAuthorizing": "Autorizací umožníte aplikaci {client} přístup k výše uvedeným oprávněním.",
+		"unverifiedApp": "Neověřená aplikace",
+		"statedName": "Sama se označuje jako „{name}“. Obchod tento název ani logo neověřil.",
+		"publishedBy": "Její popis je zveřejněný na {host}. Ověřená je jen tato doména.",
+		"clientIdUrl": "Identifikátor (adresa, ze které byl popis načten):",
+		"redirectsTo": "Po schválení dostane přístup",
+		"deviceApp": "aplikace v tomto počítači ({target})",
+		"deviceWarning": "Doména výše nepotvrzuje, která aplikace v tomto počítači přístup dostane. Pokračujte, jen pokud jste toto přihlášení právě sami zahájili.",
+		"otherDomainWarning": "Přístup dostane {target}, ne přímo {host}. Pokračujte, jen pokud to očekáváte."
+	},
 	"pagination": {
 		"previous": "Předchozí",
 		"next": "Další",
 		"page": "Strana {page} z {total}"
-	},
-	"hero": {
-		"deliverJoy": "Doručujeme radost",
-		"fragrantLilies": "Voňavé konvalinky až k vašim dveřím",
-		"viewLilies": "Podívat se na konvalinky",
-		"funeralArrangements": "Smuteční vazba podle vašeho přání",
-		"browseOffer": "Prohlédnout nabídku",
-		"specialOccasions": "Speciální příležitosti",
-		"surpriseLovedOnes": "Překvapte své blízké",
-		"bloomMonuments": "Rozkveteme památky",
-		"discoverFloristry": "Objevit floristiku"
-	},
-	"categories": {
-		"shopByCategory": "Nakupovat podle kategorie",
-		"lilies": "Konvalinky",
-		"houseplants": "Pokojovky",
-		"gifts": "Dárky",
-		"special": "Speciální"
-	},
-	"occasions": {
-		"shopByOccasion": "Nakupovat podle příležitosti",
-		"wedding": "Svatba",
-		"birthday": "Narozeniny",
-		"anniversary": "Výročí",
-		"sympathy": "Smuteční"
-	},
-	"faq": {
-		"title": "Často kladené otázky",
-		"delivery": {
-			"question": "Jak rychle doručujete?",
-			"answer": "Objednávky přijaté do 14:00 doručujeme ve stejný den po Olomouci a okolí. Pro ostatní lokality 1-2 pracovní dny."
-		},
-		"freshness": {
-			"question": "Jak zaručujete čerstvost květin?",
-			"answer": "Všechny květiny nakupujeme přímo od pěstitelů a zpracováváme v den dodání. Garantujeme čerstvost minimálně 7 dní."
-		},
-		"returns": {
-			"question": "Mohu květiny vrátit?",
-			"answer": "Pokud nejste spokojeni s kvalitou, kontaktujte nás do 24 hodin od doručení a vyřešíme to — výměnou nebo vrácením peněz."
-		},
-		"payment": {
-			"question": "Jaké způsoby platby přijímáte?",
-			"answer": "Přijímáme platební karty, bankovní převod a platbu na dobírku. Vše je zabezpečeno SSL šifrováním."
-		},
-		"custom": {
-			"question": "Můžete vytvořit kytici na zakázku?",
-			"answer": "Samozřejmě! Kontaktujte nás s vašimi představami a my vytvoříme kytici přesně podle vašeho přání."
-		}
-	},
-	"testimonials": {
-		"title": "Spokojení zákazníci",
-		"review1": {
-			"name": "Marie Nováková",
-			"review": "Krásné čerstvé květiny, rychlé doručení. Objednávám pravidelně a nikdy jsem nebyla zklamaná."
-		},
-		"review2": {
-			"name": "Jan Dvořák",
-			"review": "Překvapil jsem manželku kyticí k výročí. Byla nadšená! Květiny vydržely přes týden."
-		},
-		"review3": {
-			"name": "Petra Svobodová",
-			"review": "Smuteční vazba byla nádherná a důstojná. Děkuji za citlivý přístup a rychlé vyřízení."
-		}
-	},
-	"about": {
-		"title": "O Zahradnictví Hnojice",
-		"description": "Jsme rodinné zahradnictví s dlouholetou tradicí. Pěstujeme a aranžujeme květiny s láskou a péčí, abychom vám přinesli radost do každého dne.",
-		"learnMore": "Zjistit více",
-		"localGrower": "Lokální pěstitel",
-		"localGrowerDesc": "Vlastní skleníky a zahrady",
-		"location": "Hnojice",
-		"locationRegion": "Olomoucký kraj",
-		"openingHours": "Otevírací doba",
-		"openingHoursValue": "Po-Pá 8:00-17:00",
-		"contact": "Kontakt",
-		"contactValue": "+420 585 123 456"
-	},
-	"trustBadges": {
-		"sameDayDelivery": "Doručení ve stejný den",
-		"ordersBefore14": "Objednávky do 14:00",
-		"freshnessGuarantee": "Záruka čerstvosti",
-		"satisfactionGuaranteed": "100% spokojení garantováno",
-		"securePayment": "Bezpečná platba",
-		"sslEncryption": "SSL šifrování",
-		"support247": "Podpora 24/7",
-		"hereForYou": "Jsme tu pro vás"
-	},
-	"home": {
-		"featured": "Doporučujeme",
-		"viewAll": "Zobrazit vše"
-	},
-	"bouquet": {
-		"title": "Tvorba vlastní kytice",
-		"subtitle": "Vyberte květiny z naší nabídky a vytvořte si vlastní kytici s AI vizualizací",
-		"selectFlowers": "Vyberte květiny",
-		"yourBouquet": "Vaše kytice",
-		"aiPreview": "AI vizualizace",
-		"add": "Přidat",
-		"total": "Celkem",
-		"generatePreview": "Náhled AI",
-		"generating": "Generuji...",
-		"addToCart": "Do košíku",
-		"clearBouquet": "Vymazat kytici",
-		"emptyState": "Vyberte květiny pro začátek tvorby kytice",
-		"emptyPreview": "Vyberte květiny a klikněte na \"Náhled AI\" pro vygenerování vizualizace kytice",
-		"noProducts": "Žádné produkty nejsou k dispozici",
-		"perPiece": "Kč / ks",
-		"addedToCart": "Kytice přidána do košíku",
-		"flowersAdded": "květin přidáno",
-		"cartError": "Chyba při přidávání do košíku"
-	},
-	"blog": {
-		"title": "Náš blog",
-		"subtitle": "Tipy, návody a novinky ze světa květin a zahradnictví",
-		"noPosts": "Zatím nemáme žádné články.",
-		"readMore": "Číst více",
-		"backToBlog": "Zpět na blog"
 	}
 }

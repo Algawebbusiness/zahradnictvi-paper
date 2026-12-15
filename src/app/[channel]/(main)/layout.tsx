@@ -4,6 +4,9 @@ import { Header } from "@/ui/components/header";
 import { CartProvider, CartDrawerWrapper } from "@/ui/components/cart";
 import { brandConfig } from "@/config/brand";
 import { Logo } from "@/ui/components/shared/logo";
+import { WebMcpTools } from "@/ui/components/webmcp-tools";
+import { isWebMcpEnabled } from "@/lib/channels/webmcp/config";
+import { siteSlots } from "@/lib/site/slots";
 
 export const metadata = {
 	title: brandConfig.siteName,
@@ -39,7 +42,7 @@ function HeaderSkeleton() {
 function FooterSkeleton() {
 	return (
 		<footer className="animate-skeleton-delayed bg-foreground text-background opacity-0">
-			<div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-12 lg:px-8 lg:py-16">
+			<div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pb-12 lg:px-8 lg:py-16">
 				<div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:gap-12">
 					{/* Brand column */}
 					<div className="col-span-2 md:col-span-1">
@@ -79,23 +82,27 @@ export default async function RootLayout(props: {
 	params: Promise<{ channel: string }>;
 }) {
 	const channel = (await props.params).channel;
+	// Site layer escape hatches (src/site/slots.tsx); default = core header/footer.
+	const SiteHeader = siteSlots.Header ?? Header;
+	const SiteFooter = siteSlots.Footer ?? Footer;
 
 	return (
 		<CartProvider>
 			<Suspense fallback={<HeaderSkeleton />}>
-				<Header channel={channel} />
+				<SiteHeader channel={channel} />
 			</Suspense>
 			<div className="flex min-h-[calc(100dvh-64px)] flex-col">
 				<main className="flex-1">
 					<Suspense fallback={null}>{props.children}</Suspense>
 				</main>
 				<Suspense fallback={<FooterSkeleton />}>
-					<Footer channel={channel} />
+					<SiteFooter channel={channel} />
 				</Suspense>
 			</div>
 			<Suspense fallback={null}>
 				<CartDrawerWrapper channel={channel} />
 			</Suspense>
+			{isWebMcpEnabled() && <WebMcpTools channel={channel} />}
 		</CartProvider>
 	);
 }

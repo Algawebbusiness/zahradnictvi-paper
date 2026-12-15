@@ -4,6 +4,43 @@ This document provides essential context for AI agents. For detailed task-specif
 
 ---
 
+## Site layer — template vs. shop forks (read first)
+
+Every e-shop is a **git fork of this template** (remote `template`) updated with `git merge template/main`. Shop code lives ONLY in the site layer, so updates merge cleanly. Contract and procedures (Czech): [`docs/SITES.md`](docs/SITES.md).
+
+**Which repo am I in?** `git remote get-url template` succeeds → a **shop fork**. Otherwise → the **template**.
+
+**In a shop fork:**
+
+- Edit only: `src/site/**`, `public/site/**`, `src/app/**/(site)/**` (route groups `(site)` / `(site-*)`), `.github/workflows/site-*.yml`, brand-asset files (favicons, OG images), and `package.json` **additions** (`pnpm add <new-dep>`).
+- Never edit core files (`src/lib/**`, `src/ui/**`, `src/app/**` outside `(site)`, `src/messages/*`, `src/styles/brand.css`, `globals.css`, `next.config.js`, `Dockerfile`, template workflows, versions of existing deps). `pnpm site:drift` fails on them in CI.
+- Extension points (all via `src/lib/site/*`):
+  - `src/site/config.ts`: brand, logo, header nav, footer links, homepage title, default locale, `seo.verification`, `sitemap.entries`, feature switches (OFF-only);
+  - `src/site/slots.tsx`: `HomePage`, `HeaderActions`, `RootProviders`, `BodyEnd`, `Header`, `Footer`;
+  - `src/site/theme.css` (CSS variables only) and `src/site/site.css` (Tailwind-aware);
+  - `src/site/fonts.ts`;
+  - `src/site/messages/{cs,en}.json` (deep-merged over core);
+  - `src/site/graphql/*.graphql` (prefix `Site`);
+  - `src/site/next.config.mjs` (allow-listed keys);
+  - `src/site/**/*.test.ts`.
+- Need a core change? Promote it to the template as an option with a neutral default (`src/lib/site/types.ts` + `defaults.ts`). A temporary exception goes in `src/site/core-drift-allow.txt` (`<glob>  # reason`).
+- Shop-specific notes: `src/site/README.md`.
+
+**In the template:**
+
+- Never modify existing files under `src/site/**` (they belong to the shops). New options get a default in `src/lib/site/defaults.ts` that keeps current behaviour.
+- Core code must not import `@/site/*` directly: read it through `src/lib/site/*` (ESLint enforces this).
+- Slot/PPR rules: `RootProviders` renders outside Suspense (client component, no cookies/headers/useSearchParams); all other slots render inside one.
+
+```bash
+pnpm site:drift                # fork: list/fail core files changed vs template/main
+pnpm site:update               # fork: merge template/main, auto-resolve routine conflicts, run full verification
+pnpm site:update --verify-only # fork: verification chain only (after resolving conflicts by hand)
+pnpm site:update --adopt       # copied shop without shared history: one-time adoption
+```
+
+---
+
 ## Quick Reference
 
 ### Critical Commands
@@ -15,6 +52,8 @@ pnpm exec tsc --noEmit      # Type check
 pnpm run build              # Full build
 pnpm run dev                # Development server
 pnpm test                   # Run tests (watch mode)
+pnpm site:drift             # Shop forks: fail on core files changed vs template/main
+pnpm site:update            # Shop forks: merge template/main + verify
 ```
 
 ### Skills Architecture
@@ -71,8 +110,9 @@ Skills are organized in two locations:
 src/
 ├── app/                    # Next.js App Router pages
 │   ├── [channel]/          # Channel-scoped routes
-│   │   └── (main)/         # Main layout (header/footer)
-│   ├── api/                # API routes (og/, revalidate/)
+│   │   └── (main)/         # Main layout (header/footer, + blog/, pages/)
+│   ├── api/                # API routes (og/, revalidate/, acp/, ucp/, webhooks/)
+│   ├── oauth/              # OAuth2 Authorization Server (authorize, token, userinfo, revoke)
 │   └── checkout/           # Checkout flow
 ├── graphql/                # GraphQL queries (run `pnpm run generate` after changes)
 ├── gql/                    # AUTO-GENERATED - Do not edit (storefront types)
@@ -83,10 +123,46 @@ src/
 │   ├── nav/                # Navigation
 │   └── ui/                 # Base primitives (Button, Badge, etc.)
 ├── lib/                    # Utilities
-│   ├── seo/                # SEO helpers
+│   ├── seo/                # SEO helpers (JSON-LD, metadata)
+│   ├── oauth/              # OAuth2 library (JWT, PKCE, codes, client registry)
+│   ├── commerce/           # Shared commerce core: model, identity, guard, services, Saleor client
+│   ├── channels/           # Channel adapters (import the core, never the reverse)
+│   │   ├── shared/         # Payment handler registry + charge, agent webhooks, signing keys, ACP/MCP mappers
+│   │   ├── handlers/       # Payment handlers (Stripe SPT/Link/stablecoin/MPP, conformance mock)
+│   │   ├── acp/            # ACP types + product mapper
+│   │   ├── ucp/            # UCP 2026-08-25 + 2026-04-08: profile, negotiation, REST + MCP binding, wire formats, vendored schemas
+│   │   └── mcp/            # MCP server (public /mcp + authenticated /mcp/shop tools)
+│   │       └── apps/       # MCP Apps surface (Phase F): visual ui:// resources + paired-tool helpers
+│   ├── payload/            # Payload CMS client (REST API, graceful degradation)
 │   └── search/             # Search abstraction
+├── mcp-apps/               # Iframe bundles served as ui:// resources (Vite single-file per view)
+├── i18n/                   # next-intl config (cs/en)
+├── messages/               # Translation files (cs.json, en.json)
 └── styles/brand.css        # Design tokens (CSS variables)
 ```
+
+---
+
+## UCP — Universal Commerce Protocol
+
+Spec-conformant UCP `2026-08-25`, with `2026-04-08` served side by side (plan, decisions and status: [`docs/specs/ucp-2026-08-25.md`](docs/specs/ucp-2026-08-25.md)). Behind `UCP_ENABLED=true`.
+
+- **Discovery:** `/.well-known/ucp` (current release, `supported_versions` → `/.well-known/ucp/2026-04-08`), rendered per request. Services: `rest` (`/api/ucp/rest`) and `mcp` (`/api/ucp/mcp`).
+- **Operations:** exactly the 13 of the spec, defined once in `src/lib/channels/ucp/operations.ts`. REST routes are one line over `withUcpOperation(DEF)`; the MCP binding (`ucp/mcp.ts`) dispatches `tools/call` through the same pipeline.
+- **Pipeline** (`ucp/route.ts`): body limits + `Content-Digest` → auth (RFC 9421 signature bound to the platform profile origin, OAuth with the UCP resource as audience, registry API key) → negotiation (`negotiate.ts`: `UCP-Agent` / `meta["ucp-agent"]`, SSRF-safe profile fetch, version + capability intersection) → idempotency (per agent + operation) → `runGuarded` (scope, spend cap, rate limit, activity log) → commerce core → wire format (`checkout/`, `cart/`, `catalog/`, `order/`, per-version `v*/fulfillment.ts`).
+- **Never** add a route under `/api/ucp` outside `operations.ts`, and never return a top-level `error` key from one — protocol errors are `errors.ts` transport errors, business outcomes `messages[]`.
+- **Tests:** every response is validated against the vendored schemas (`validateUcp(version, schema, body)`). Conformance: `scripts/ucp-conformance/run.sh` + `expected-failures.json`.
+
+## MCP Apps — UI hint on tool calls
+
+MCP-Apps-aware hosts (Claude Desktop, VS Code Copilot, Goose, Postman, MCPJam) read `_meta.ui.resourceUri` on tool definitions and render the result inside a sandboxed iframe (`ui://saleor/*.html`). Eleven of the storefront's tools advertise a view today; calling them in such a host swaps the chat from JSON-dump to a real product carousel / cart preview / checkout summary / order receipt.
+
+- Public catalog tools (`search_products`, `get_category_products`, `get_product_detail`, `compare_products`) are model-visible by default.
+- Cart and post-pay tools (`get_cart`, `get_checkout`, `get_order`) ship as **paired** — model variant carries no PII; iframe pulls the `_full` sibling (`visibility: ["app"]`) for buyer email + addresses.
+- Mutating tools (`update_cart_line`, `update_checkout`, `complete_checkout`) are `visibility: ["app"]` — hidden from `tools/list`, callable only via iframe relay.
+- See [`docs/mcp-apps-readme.md`](docs/mcp-apps-readme.md) for the full developer guide and [`docs/mcp-apps-threat-model.md`](docs/mcp-apps-threat-model.md) for the data-class policy.
+
+Emergency rollback: set `MCP_APPS_ENABLED=false` and restart — strips `_meta.ui` from `tools/list` and skips paired `_full` siblings; tools keep functioning as plain JSON.
 
 ---
 
@@ -113,6 +189,35 @@ NEXT_PUBLIC_DEFAULT_CHANNEL=       # Your Saleor channel slug (e.g., "default-ch
 
 # Multi-channel builds (optional) - discovers additional channels at build time
 # SALEOR_APP_TOKEN=                # If set, fetches all active channels from API
+
+# Note: Product pages are NOT pre-rendered (all on-demand via ISR) due to Cache Components limitations
+
+# Agentic Commerce Protocols (optional) — UCP 2026-08-25 + 2026-04-08
+ACP_ENABLED=false                    # Experimental, frozen ACP endpoints (OpenAI/ChatGPT)
+# ACP_API_KEY=                       # API key for ACP requests
+UCP_ENABLED=false                    # Enable UCP (REST /api/ucp/rest + MCP /api/ucp/mcp)
+# STRIPE_PUBLISHABLE_KEY=            # For UCP payment handler
+# STRIPE_AVAILABLE_INSTRUMENTS=card,apple_pay,...   # available_payment_instruments (default ["card"]; A6)
+# AGENT_API_KEYS=                    # Comma-separated API keys for agent access
+# SALEOR_WEBHOOK_SECRET=             # HMAC secret for Saleor webhook verification
+
+# UCP signing (RFC 9421, ES256) — responses and order webhooks
+# Generate values:  node scripts/generate-signing-keys.mjs
+# Required in production; ephemeral keypair (with warning) in dev.
+# UCP_SIGNING_KEY_ES256=             # Private P-256 JWK; public half published in keys[]
+# UCP_SIGNING_PRIVATE_KEY=           # Optional Ed25519 key (base64 seed), only published in keys[]
+# UCP_SIGNING_PUBLIC_KEY=            #   its public key, base64
+# UCP_SIGNING_KEY_ID=                #   its kid
+
+# Payload CMS (content layer — blog, pages, product enrichment)
+# PAYLOAD_API_URL=                    # Payload REST API (e.g., https://cms.example.com/api)
+# PAYLOAD_API_KEY=                    # Payload API key for authentication
+
+# OAuth2 Authorization Server (for customer-scoped agent access)
+# OAUTH_JWT_SECRET=                  # Min 32 chars, for signing JWTs (REQUIRED for OAuth)
+# OAUTH_CLIENTS=                     # Client registry: id:secret_hash:redirect_uri
+# OAUTH_ACCESS_TOKEN_TTL=3600        # Access token lifetime in seconds (default: 1h)
+# OAUTH_REFRESH_TOKEN_TTL=2592000    # Refresh token lifetime in seconds (default: 30d)
 
 # Note: Product pages are NOT pre-rendered (all on-demand via ISR) due to Cache Components limitations
 ```

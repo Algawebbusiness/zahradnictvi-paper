@@ -1,45 +1,58 @@
 /**
  * ========================================
- * ZAHRADNICTVÍ HNOJICE - DESIGN TOKENS
+ * SALEOR STOREFRONT - DESIGN TOKENS
  * ========================================
  *
- * Flower shop theme: warm pinks, natural greens, cream backgrounds.
- * Based on Paper template design token system (OKLCH).
+ * This file defines the visual foundation of the storefront using
+ * CSS custom properties. These tokens are consumed by Tailwind CSS
+ * via the theme configuration in tailwind.config.ts.
  *
  * Color Format: OKLCH (Oklab Lightness Chroma Hue)
+ * - Modern perceptually uniform color space
+ * - Better for programmatic color manipulation
+ * - Supported in all modern browsers
  *
  * Design System:
- * - Warm floral theme with pink accents
- * - Deep green for primary actions (natural/botanical feel)
- * - Cream/warm off-whites for backgrounds
- * - Pink hover effects on interactive elements
+ * - Minimal e-commerce theme with warm neutrals
+ * - Near-black for primary actions and headings
+ * - Warm off-whites for backgrounds
+ * - Red accent for destructive/sale indicators
  *
  * Typography:
- * - Inter font family (loaded via Next.js font system in layout.tsx)
+ * - Geist font family (loaded via next/font in src/site/fonts.ts)
+ * - Font variables set on <html> element: --font-geist-sans, --font-geist-mono
+ * - --brand-font-sans / --brand-font-mono feed Tailwind's font-sans / font-mono
+ *
+ * Site layer: a shop overrides tokens in src/site/theme.css (loaded after this
+ * file), never here.
  */
 
 /* ============================================
  * Light Theme (Default)
  * ============================================ */
 :root {
+	/* --- Typography (Tailwind font-sans / font-mono) --- */
+	--brand-font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+	--brand-font-mono: var(--font-geist-mono, ui-monospace, monospace);
+
 	/* --- Backgrounds --- */
-	--background: oklch(0.98 0.008 85); /* Page background - warm cream */
+	--background: oklch(0.98 0.005 90); /* Page background - warm off-white */
 	--card: oklch(1 0 0); /* Card surfaces - pure white */
 	--popover: oklch(1 0 0); /* Popover/dropdown backgrounds */
-	--secondary: oklch(0.96 0.006 85); /* Secondary surfaces - light cream */
-	--muted: oklch(0.94 0.005 85); /* Muted/disabled backgrounds */
-	--accent: oklch(0.93 0.04 350); /* Accent backgrounds - very light pink */
+	--secondary: oklch(0.96 0.003 90); /* Secondary surfaces */
+	--muted: oklch(0.94 0.003 90); /* Muted/disabled backgrounds */
+	--accent: oklch(0.94 0.003 90); /* Accent backgrounds */
 
 	/* --- Foregrounds (Text Colors) --- */
-	--foreground: oklch(0.18 0.02 150); /* Primary text - deep botanical green-black */
-	--card-foreground: oklch(0.18 0.02 150);
-	--popover-foreground: oklch(0.18 0.02 150);
-	--secondary-foreground: oklch(0.18 0.02 150);
-	--muted-foreground: oklch(0.45 0.01 150); /* Secondary/muted text */
-	--accent-foreground: oklch(0.18 0.02 150);
+	--foreground: oklch(0.12 0 0); /* Primary text - near black */
+	--card-foreground: oklch(0.12 0 0);
+	--popover-foreground: oklch(0.12 0 0);
+	--secondary-foreground: oklch(0.12 0 0);
+	--muted-foreground: oklch(0.45 0 0); /* Secondary/muted text */
+	--accent-foreground: oklch(0.12 0 0);
 
 	/* --- Primary (CTA buttons, links) --- */
-	--primary: oklch(0.40 0.10 150); /* Deep botanical green */
+	--primary: oklch(0.12 0 0); /* Near black */
 	--primary-foreground: oklch(0.98 0 0); /* White text on primary */
 
 	/* --- Semantic Colors --- */
@@ -49,20 +62,24 @@
 	--success-foreground: oklch(0.98 0 0);
 
 	/* --- Interactive Elements --- */
-	--border: oklch(0.90 0.005 85); /* Border color - warm */
-	--input: oklch(0.90 0.005 85); /* Input borders */
-	--ring: oklch(0.65 0.15 350); /* Focus ring color - pink */
+	--border: oklch(0.9 0.003 90); /* Border color */
+	--input: oklch(0.9 0.003 90); /* Input borders */
+	--ring: oklch(0.12 0 0); /* Focus ring color */
 
 	/* --- Layout --- */
-	--radius: 0.625rem; /* Base border radius (10px) - slightly more rounded */
+	--radius: 0.5rem; /* Base border radius (8px) */
 
 	/* --- Skeleton Delay --- */
-	--skeleton-delay: 300ms;
+	--skeleton-delay: 300ms; /* Delay before skeleton appears */
 }
 
 /* ============================================
  * Delayed Skeleton Animation
- * ============================================ */
+ * ============================================
+ * Prevents skeleton flash on fast loads.
+ * Skeleton stays invisible for --skeleton-delay, then fades in.
+ * If content loads before delay, skeleton is never seen.
+ */
 @keyframes skeleton-fade-in {
 	from {
 		opacity: 0;
@@ -78,23 +95,23 @@
  * ============================================ */
 .dark {
 	/* --- Backgrounds --- */
-	--background: oklch(0.14 0.01 150);
-	--card: oklch(0.18 0.01 150);
-	--popover: oklch(0.18 0.01 150);
-	--secondary: oklch(0.22 0.005 150);
-	--muted: oklch(0.22 0.005 150);
-	--accent: oklch(0.22 0.03 350);
+	--background: oklch(0.12 0 0);
+	--card: oklch(0.16 0 0);
+	--popover: oklch(0.16 0 0);
+	--secondary: oklch(0.22 0 0);
+	--muted: oklch(0.22 0 0);
+	--accent: oklch(0.22 0 0);
 
 	/* --- Foregrounds --- */
-	--foreground: oklch(0.96 0.005 85);
-	--card-foreground: oklch(0.96 0.005 85);
-	--popover-foreground: oklch(0.96 0.005 85);
-	--secondary-foreground: oklch(0.96 0.005 85);
-	--muted-foreground: oklch(0.65 0.005 85);
-	--accent-foreground: oklch(0.96 0.005 85);
+	--foreground: oklch(0.98 0 0);
+	--card-foreground: oklch(0.98 0 0);
+	--popover-foreground: oklch(0.98 0 0);
+	--secondary-foreground: oklch(0.98 0 0);
+	--muted-foreground: oklch(0.65 0 0);
+	--accent-foreground: oklch(0.98 0 0);
 
 	/* --- Primary --- */
-	--primary: oklch(0.65 0.12 150); /* Brighter green for dark mode */
+	--primary: oklch(0.98 0 0);
 	--primary-foreground: oklch(0.12 0 0);
 
 	/* --- Semantic Colors --- */
@@ -104,7 +121,7 @@
 	--success-foreground: oklch(0.12 0 0);
 
 	/* --- Interactive Elements --- */
-	--border: oklch(0.28 0.01 150);
-	--input: oklch(0.28 0.01 150);
-	--ring: oklch(0.70 0.15 350); /* Pink focus ring */
+	--border: oklch(0.26 0 0);
+	--input: oklch(0.26 0 0);
+	--ring: oklch(0.98 0 0);
 }
