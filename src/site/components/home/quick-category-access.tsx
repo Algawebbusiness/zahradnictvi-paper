@@ -1,21 +1,21 @@
-import { Flower2, Sprout, Gift, Heart } from "lucide-react";
+import { Flower2, Gift, Heart, Sprout } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import { LinkWithChannel } from "@/ui/atoms/link-with-channel";
-import csMessages from "@/messages/cs.json";
-
-const t = csMessages.categories;
 
 const categories = [
-	{ id: "bouquets", nameKey: "lilies" as const, icon: Flower2, link: "/categories/konvalinky" },
-	{ id: "plants", nameKey: "houseplants" as const, icon: Sprout, link: "/categories/pokojovky" },
-	{ id: "gifts", nameKey: "gifts" as const, icon: Gift, link: "/categories/darky" },
-	{ id: "occasions", nameKey: "special" as const, icon: Heart, link: "/categories/special" },
+	{ id: "bouquets", nameKey: "lilies", icon: Flower2, link: "/categories/konvalinky" },
+	{ id: "plants", nameKey: "houseplants", icon: Sprout, link: "/categories/pokojovky" },
+	{ id: "gifts", nameKey: "gifts", icon: Gift, link: "/categories/darky" },
+	{ id: "occasions", nameKey: "special", icon: Heart, link: "/categories/special" },
 ] as const;
 
-export function QuickCategoryAccess() {
+export async function QuickCategoryAccess() {
+	const t = await getTranslations("site.categories");
+
 	return (
 		<section className="px-4 py-6">
-			<h2 className="mb-4 text-xl font-bold">{t.shopByCategory}</h2>
+			<h2 className="mb-4 text-xl font-bold">{t("shopByCategory")}</h2>
 			<div className="grid grid-cols-4 gap-3">
 				{categories.map((category) => (
 					<LinkWithChannel
@@ -31,7 +31,7 @@ export function QuickCategoryAccess() {
 						>
 							<category.icon className="h-8 w-8" />
 						</div>
-						<span className="text-center text-xs font-medium">{t[category.nameKey]}</span>
+						<span className="text-center text-xs font-medium">{t(category.nameKey)}</span>
 					</LinkWithChannel>
 				))}
 			</div>

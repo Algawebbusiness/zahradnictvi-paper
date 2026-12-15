@@ -1,17 +1,17 @@
 "use client";
 
-import { useTranslations } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import {
 	Accordion,
+	AccordionContent,
 	AccordionItemWithContext as AccordionItem,
 	AccordionTrigger,
-	AccordionContent,
 } from "@/ui/components/ui/accordion";
 
 const faqKeys = ["delivery", "freshness", "returns", "payment", "custom"] as const;
 
 export function FAQSection() {
-	const t = useTranslations("faq");
+	const t = useTranslations("site.faq");
 
 	return (
 		<section className="bg-muted/5 px-4 py-8">

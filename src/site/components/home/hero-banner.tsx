@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "@/lib/i18n";
 import { LinkWithChannel } from "@/ui/atoms/link-with-channel";
 
 type BannerItem = {
@@ -17,12 +17,12 @@ type BannerItem = {
 	ctaHref?: string;
 };
 
-const banners: BannerItem[] = [
+export const heroBanners: BannerItem[] = [
 	{
 		id: "1",
 		titleKey: "deliverJoy",
 		subtitleKey: "fragrantLilies",
-		image: "/images/hero/konvalinky.avif",
+		image: "/site/images/hero/konvalinky.avif",
 		imagePosition: "center 25%",
 		ctaLabelKey: "viewLilies",
 		ctaHref: "/products?category=konvalinky",
@@ -30,7 +30,7 @@ const banners: BannerItem[] = [
 	{
 		id: "2",
 		titleKey: "funeralArrangements",
-		image: "/images/hero/smutecni-vazba.jpg",
+		image: "/site/images/hero/smutecni-vazba.jpg",
 		imagePosition: "center 30%",
 		ctaLabelKey: "browseOffer",
 		ctaHref: "/products?category=smutecni",
@@ -39,19 +39,20 @@ const banners: BannerItem[] = [
 		id: "3",
 		titleKey: "specialOccasions",
 		subtitleKey: "surpriseLovedOnes",
-		image: "/images/hero/special-occasions.jpg",
+		image: "/site/images/hero/special-occasions.jpg",
 	},
 	{
 		id: "4",
 		titleKey: "bloomMonuments",
-		image: "/images/hero/rozkvetle-pamatky.jpeg",
+		image: "/site/images/hero/rozkvetle-pamatky.jpeg",
 		ctaLabelKey: "discoverFloristry",
 		ctaHref: "/products",
 	},
 ];
 
+/** Full-width hero carousel (Embla + autoplay every 5 s). */
 export function HeroBanner() {
-	const t = useTranslations("hero");
+	const t = useTranslations("site.hero");
 	const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000 })]);
 	const [current, setCurrent] = useState(0);
 
@@ -68,7 +69,7 @@ export function HeroBanner() {
 		<div className="w-full">
 			<div className="overflow-hidden rounded-xl sm:rounded-2xl" ref={emblaRef}>
 				<div className="flex">
-					{banners.map((banner) => (
+					{heroBanners.map((banner) => (
 						<div key={banner.id} className="min-w-0 flex-[0_0_100%]">
 							<div
 								className="relative aspect-[16/9] overflow-hidden sm:aspect-[2/1] md:aspect-[21/9]"
@@ -103,15 +104,16 @@ export function HeroBanner() {
 				</div>
 			</div>
 			<div className="mt-4 flex justify-center gap-2">
-				{banners.map((_, index) => (
+				{heroBanners.map((banner, index) => (
 					<button
-						key={index}
+						key={banner.id}
+						type="button"
 						onClick={() => emblaApi?.scrollTo(index)}
 						className={cn(
 							"h-1.5 rounded-full transition-all duration-300",
 							current === index ? "w-6 bg-primary" : "w-1.5 bg-muted",
 						)}
-						aria-label={`Go to slide ${index + 1}`}
+						aria-label={t("goToSlide", { number: index + 1 })}
 					/>
 				))}
 			</div>
