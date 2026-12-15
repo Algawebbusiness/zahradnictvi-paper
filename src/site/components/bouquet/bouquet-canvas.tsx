@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Loader2, Minus, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/ui/components/ui/button";
 import { useBouquetStore } from "@/site/lib/bouquet-store";
+import { BOUQUET_LIMITS } from "@/site/lib/generate-bouquet";
 import { formatFlowerPrice } from "./format";
 
 export function BouquetCanvas() {
@@ -77,6 +78,7 @@ export function BouquetCanvas() {
 									size="icon"
 									className="h-7 w-7"
 									onClick={() => updateFlowerQuantity(flower.product.id, flower.quantity + 1)}
+									disabled={flower.quantity >= BOUQUET_LIMITS.maxQuantity}
 									aria-label={t("increase")}
 								>
 									<Plus className="h-3 w-3" />

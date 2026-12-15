@@ -11,6 +11,18 @@ vi.mock("@/lib/rate-limit", () => ({
 	rateLimit: (...args: unknown[]) => rateLimit(...args) as unknown,
 }));
 
+// Lets a test pretend the Gemini call exists (BOUQUET_AI_IMPLEMENTED).
+const ai = { implemented: false };
+vi.mock("@/site/lib/generate-bouquet", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@/site/lib/generate-bouquet")>();
+	return {
+		...actual,
+		get BOUQUET_AI_IMPLEMENTED() {
+			return ai.implemented;
+		},
+	};
+});
+
 const { POST } = await import("@/app/(site)/api/generate-bouquet/route");
 const { BOUQUET_LIMITS, parseGenerateBouquetBody } = await import("@/site/lib/generate-bouquet");
 
@@ -32,6 +44,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	vi.unstubAllEnvs();
+	ai.implemented = false;
 });
 
 describe("POST /api/generate-bouquet", () => {
@@ -56,6 +69,16 @@ describe("POST /api/generate-bouquet", () => {
 		expect(data.message).not.toContain("test-key");
 	});
 
+	it("does not charge the rate limit while nothing would be generated", async () => {
+		vi.stubEnv("GEMINI_API_KEY", "test-key");
+		rateLimit.mockResolvedValue({ allowed: false, retryAfterSeconds: 120 });
+		for (let i = 0; i < 12; i++) {
+			const res = await post(validBody);
+			expect(res.status).toBe(200);
+		}
+		expect(rateLimit).not.toHaveBeenCalled();
+	});
+
 	it("rejects invalid JSON", async () => {
 		const res = await post("{not json");
 		expect(res.status).toBe(400);
@@ -76,7 +99,9 @@ describe("POST /api/generate-bouquet", () => {
 		}
 	});
 
-	it("rate-limits per client IP and sends Retry-After", async () => {
+	it("rate-limits per client IP and sends Retry-After once the AI call runs", async () => {
+		ai.implemented = true;
+		vi.stubEnv("GEMINI_API_KEY", "test-key");
 		rateLimit.mockResolvedValue({ allowed: false, retryAfterSeconds: 120 });
 		const res = await post(validBody);
 		expect(res.status).toBe(429);

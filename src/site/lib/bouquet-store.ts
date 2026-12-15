@@ -1,5 +1,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { BOUQUET_LIMITS } from "@/site/lib/generate-bouquet";
+
+/** Stems of one flower: at least 1, at most what POST /api/generate-bouquet accepts. */
+export function clampFlowerQuantity(quantity: number): number {
+	return Math.min(BOUQUET_LIMITS.maxQuantity, Math.max(1, Math.trunc(quantity)));
+}
 
 // ============================================================================
 // Types
@@ -69,7 +75,7 @@ export const useBouquetStore = create<BouquetState>()(
 					if (existing) {
 						return {
 							bouquetFlowers: state.bouquetFlowers.map((f) =>
-								f.product.id === product.id ? { ...f, quantity: f.quantity + 1 } : f,
+								f.product.id === product.id ? { ...f, quantity: clampFlowerQuantity(f.quantity + 1) } : f,
 							),
 						};
 					}
@@ -86,7 +92,7 @@ export const useBouquetStore = create<BouquetState>()(
 			updateFlowerQuantity: (productId, quantity) =>
 				set((state) => ({
 					bouquetFlowers: state.bouquetFlowers.map((f) =>
-						f.product.id === productId ? { ...f, quantity } : f,
+						f.product.id === productId ? { ...f, quantity: clampFlowerQuantity(quantity) } : f,
 					),
 				})),
 

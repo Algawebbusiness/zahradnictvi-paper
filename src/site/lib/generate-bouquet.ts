@@ -9,6 +9,13 @@ export interface FlowerInput {
 	image?: string;
 }
 
+/**
+ * Whether the route really calls Gemini. False until the TODO(gemini) in
+ * src/app/(site)/api/generate-bouquet/route.ts is built: until then the route
+ * answers "not available" without charging the per-IP rate limit.
+ */
+export const BOUQUET_AI_IMPLEMENTED: boolean = false;
+
 export const BOUQUET_LIMITS = {
 	/** Distinct flowers in one request. */
 	maxFlowers: 30,
