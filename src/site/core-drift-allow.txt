@@ -8,3 +8,6 @@
 # Examples:
 #   src/ui/components/pdp/product-gallery.tsx  # vertical gallery for tall plant photos, ask template for a slot
 #   pnpm-workspace.yaml                        # allowBuilds for canvas (bouquet preview)
+
+src/checkout/root.tsx           # template bug: urql 5 sends short queries as GET, Saleor answers GET with Playground HTML -> empty country list, checkout blocked. preferGetMethod:false. Drop when the template fixes it.
+src/lib/auth/auth-provider.tsx  # same urql GET bug in the auth client (account/user queries). Drop when the template fixes it.

@@ -29,6 +29,8 @@ export const Root = ({ saleorApiUrl }: { saleorApiUrl: string }) => {
 			url: saleorApiUrl,
 			suspense: true,
 			requestPolicy: "cache-first",
+			// Saleor answers GraphQL GET requests with the Playground HTML; urql 5 sends short queries as GET by default.
+			preferGetMethod: false,
 			// Type assertion needed due to urql's overloaded fetch type
 			fetch: finalFetch as typeof fetch,
 			exchanges: [cacheExchange, fetchExchange],
