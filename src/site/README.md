@@ -101,9 +101,9 @@ sdílí jeden rate-limit bucket `unknown`, i pro přihlášení a reset hesla), 
 Stránky v `(site)` importují `@/site/*` s `eslint-disable no-restricted-imports`, protože hraniční pravidlo ESLint v jádře
 skupiny `(site)` zatím nevyjímá. Návrh pro šablonu: přidat `src/app/**/(site)/**` a `src/app/**/(site-*)/**` do `ignores` v `siteBoundary` (`eslint.config.mjs`).
 
-## CI workflowy (čekají)
+## CI workflowy
 
-Token, kterým se repozitář plnil, nesmí zapisovat `.github/workflows/`. Workflowy forku proto čekají v `docs/site-workflows-pending/`.
-Někdo s oprávněním `workflow` je zkopíruje do `.github/workflows/` (a složku `docs/site-workflows-pending/` smaže). Před zapnutím
-`site-template-update.yml` nastav v repozitáři proměnné `NEXT_PUBLIC_SALEOR_API_URL` + `NEXT_PUBLIC_DEFAULT_CHANNEL=zahradnictvi-hnojice`
-(jinak ověřuje proti demo Saleoru) a secret `SITE_UPDATE_TOKEN` (Contents, Pull requests, Workflows: write). `site-drift.yml` nastav jako required check.
+Workflowy forku jsou v `.github/workflows/`: `site-drift.yml` (kontrola, že se nesahá do jádra) a
+`site-template-update.yml` (měsíční převzetí šablony přes PR). Repozitář má proměnné `NEXT_PUBLIC_SALEOR_API_URL`,
+`SALEOR_API_URL` a `NEXT_PUBLIC_DEFAULT_CHANNEL=zahradnictvi-hnojice`. Pokud šablona změní své workflowy, potřebuje
+`site-template-update.yml` secret `SITE_UPDATE_TOKEN` (Contents, Pull requests, Workflows: write). `site-drift` nastav jako required check.
