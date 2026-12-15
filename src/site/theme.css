@@ -1,13 +1,66 @@
 /**
- * SITE LAYER — design token overrides (owned by the fork).
+ * SITE LAYER — design tokens of Zahradnictví Hnojice (owned by the fork).
  *
- * Loaded right after the core tokens (src/styles/brand.css), so anything set
- * here wins. Redefine only the tokens this shop changes, e.g.
- *
- *   :root { --primary: oklch(0.45 0.12 145); --radius: 0.75rem; --brand-font-sans: var(--font-readex); }
- *   .dark { --primary: oklch(0.7 0.12 145); }
+ * Floral palette: deep botanical green for primary actions, pink focus ring
+ * and accents, warm cream backgrounds, slightly rounder corners. Loaded right
+ * after the core tokens (src/styles/brand.css), so everything here wins.
  *
  * Plain CSS custom properties only (no @import, @apply, @theme or other
  * Tailwind directives): this file is also inlined raw into MCP Apps iframes.
  * Tailwind-aware additions go to src/site/site.css.
  */
+
+:root {
+	/* --- Backgrounds --- */
+	--background: oklch(0.98 0.008 85); /* warm cream */
+	--secondary: oklch(0.96 0.006 85); /* light cream */
+	--muted: oklch(0.94 0.005 85);
+	--accent: oklch(0.93 0.04 350); /* very light pink */
+
+	/* --- Foregrounds --- */
+	--foreground: oklch(0.18 0.02 150); /* deep botanical green-black */
+	--card-foreground: oklch(0.18 0.02 150);
+	--popover-foreground: oklch(0.18 0.02 150);
+	--secondary-foreground: oklch(0.18 0.02 150);
+	--muted-foreground: oklch(0.45 0.01 150);
+	--accent-foreground: oklch(0.18 0.02 150);
+
+	/* --- Primary (CTA buttons, links) --- */
+	--primary: oklch(0.4 0.1 150); /* deep botanical green */
+	--primary-foreground: oklch(0.98 0 0);
+
+	/* --- Interactive elements --- */
+	--border: oklch(0.9 0.005 85);
+	--input: oklch(0.9 0.005 85);
+	--ring: oklch(0.65 0.15 350); /* pink focus ring */
+
+	/* --- Layout --- */
+	--radius: 0.625rem; /* 10px, slightly rounder than the template */
+}
+
+.dark {
+	/* --- Backgrounds --- */
+	--background: oklch(0.14 0.01 150);
+	--card: oklch(0.18 0.01 150);
+	--popover: oklch(0.18 0.01 150);
+	--secondary: oklch(0.22 0.005 150);
+	--muted: oklch(0.22 0.005 150);
+	--accent: oklch(0.22 0.03 350);
+
+	/* --- Foregrounds --- */
+	--foreground: oklch(0.96 0.005 85);
+	--card-foreground: oklch(0.96 0.005 85);
+	--popover-foreground: oklch(0.96 0.005 85);
+	--secondary-foreground: oklch(0.96 0.005 85);
+	--muted-foreground: oklch(0.65 0.005 85);
+	--accent-foreground: oklch(0.96 0.005 85);
+
+	/* --- Primary --- */
+	--primary: oklch(0.65 0.12 150); /* brighter green for dark mode */
+	--primary-foreground: oklch(0.12 0 0);
+
+	/* --- Interactive elements --- */
+	--border: oklch(0.28 0.01 150);
+	--input: oklch(0.28 0.01 150);
+	--ring: oklch(0.7 0.15 350); /* pink focus ring */
+}

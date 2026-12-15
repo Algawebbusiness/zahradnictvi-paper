@@ -1,8 +1,16 @@
 /**
- * SITE LAYER — extra global styles (owned by the fork).
+ * SITE LAYER — extra global styles of Zahradnictví Hnojice (owned by the fork).
  *
- * Imported at the end of src/app/globals.css, after Tailwind, so it may use
- * Tailwind directives: @utility, @layer components, @keyframes, and @theme
- * for shop-only tokens (e.g. `@theme { --color-brand-green: var(--brand-green); }`).
- * Keep plain token values in src/site/theme.css.
+ * Imported at the end of src/app/globals.css, after Tailwind. Plain token
+ * values live in src/site/theme.css.
  */
+
+/* Horizontal scrollers without a visible scrollbar (testimonials on the homepage). */
+@utility scrollbar-hide {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}

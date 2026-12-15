@@ -1,1 +1,153 @@
-{}
+{
+	"footer": {
+		"brandTagline": "Fresh flowers and plants from local growers. Delivery across the Czech Republic."
+	},
+	"product": {
+		"sortBy": "Sort by"
+	},
+	"blog": {
+		"title": "Our blog",
+		"subtitle": "Tips, guides and news from the world of flowers and gardening",
+		"noPosts": "No articles yet.",
+		"readMore": "Read more"
+	},
+	"site": {
+		"theme": {
+			"toggle": "Toggle theme",
+			"light": "Light mode",
+			"dark": "Dark mode",
+			"system": "System mode"
+		},
+		"footer": {
+			"blog": "Blog"
+		},
+		"home": {
+			"productList": "Product list"
+		},
+		"hero": {
+			"deliverJoy": "We deliver joy",
+			"fragrantLilies": "Fragrant lilies of the valley to your door",
+			"viewLilies": "View lilies of the valley",
+			"funeralArrangements": "Funeral arrangements by your wish",
+			"browseOffer": "Browse offer",
+			"specialOccasions": "Special occasions",
+			"surpriseLovedOnes": "Surprise your loved ones",
+			"bloomMonuments": "We bloom monuments",
+			"discoverFloristry": "Discover floristry",
+			"goToSlide": "Go to slide {number}"
+		},
+		"categories": {
+			"shopByCategory": "Shop by category",
+			"lilies": "Lilies of the valley",
+			"houseplants": "Houseplants",
+			"gifts": "Gifts",
+			"special": "Special"
+		},
+		"trustBadges": {
+			"sameDayDelivery": "Same day delivery",
+			"ordersBefore14": "Orders before 2 PM",
+			"freshnessGuarantee": "Freshness guarantee",
+			"satisfactionGuaranteed": "100% satisfaction guaranteed",
+			"securePayment": "Secure payment",
+			"sslEncryption": "SSL encryption",
+			"support247": "24/7 support",
+			"hereForYou": "We are here for you"
+		},
+		"occasions": {
+			"shopByOccasion": "Shop by occasion",
+			"wedding": "Wedding",
+			"birthday": "Birthday",
+			"anniversary": "Anniversary",
+			"sympathy": "Sympathy"
+		},
+		"faq": {
+			"title": "Frequently asked questions",
+			"delivery": {
+				"question": "How fast do you deliver?",
+				"answer": "Orders placed before 2 PM are delivered the same day in Olomouc area. Other locations 1-2 business days."
+			},
+			"freshness": {
+				"question": "How do you guarantee flower freshness?",
+				"answer": "All flowers are sourced directly from growers and processed on delivery day. We guarantee freshness for at least 7 days."
+			},
+			"returns": {
+				"question": "Can I return flowers?",
+				"answer": "If you are not satisfied with the quality, contact us within 24 hours of delivery and we will resolve it — exchange or refund."
+			},
+			"payment": {
+				"question": "What payment methods do you accept?",
+				"answer": "We accept credit cards, bank transfers and cash on delivery. Everything is secured with SSL encryption."
+			},
+			"custom": {
+				"question": "Can you create a custom bouquet?",
+				"answer": "Of course! Contact us with your ideas and we will create a bouquet exactly to your wishes."
+			}
+		},
+		"testimonials": {
+			"title": "Happy customers",
+			"rating": "Rating: {rating} out of 5 stars",
+			"review1": {
+				"name": "Marie Nováková",
+				"review": "Beautiful fresh flowers, fast delivery. I order regularly and have never been disappointed."
+			},
+			"review2": {
+				"name": "Jan Dvořák",
+				"review": "I surprised my wife with a bouquet for our anniversary. She was delighted! The flowers lasted over a week."
+			},
+			"review3": {
+				"name": "Petra Svobodová",
+				"review": "The funeral arrangement was beautiful and dignified. Thank you for the sensitive approach and quick handling."
+			}
+		},
+		"about": {
+			"title": "About Zahradnictví Hnojice",
+			"description": "We are a family garden centre with a long tradition. We grow and arrange flowers with love and care to bring joy to your every day.",
+			"learnMore": "Learn more",
+			"localGrower": "Local grower",
+			"localGrowerDesc": "Our own greenhouses and gardens",
+			"location": "Hnojice",
+			"locationRegion": "Olomouc region",
+			"openingHours": "Opening hours",
+			"openingHoursValue": "Mon-Fri 8:00-17:00",
+			"contact": "Contact",
+			"contactValue": "+420 585 123 456"
+		},
+		"bouquet": {
+			"title": "Create your own bouquet",
+			"description": "Pick flowers from our offer and create your own bouquet with an AI visualisation.",
+			"back": "Back",
+			"selectFlowers": "Select flowers",
+			"yourBouquet": "Your bouquet",
+			"preview": "Preview",
+			"loading": "Loading flowers...",
+			"loadError": "Could not load the flowers",
+			"noProducts": "No flowers available",
+			"addFlower": "Add {name} to the bouquet",
+			"emptyTitle": "No flowers yet",
+			"emptyHint": "Pick flowers from the catalogue on the left",
+			"decrease": "Decrease quantity",
+			"increase": "Increase quantity",
+			"remove": "Remove {name}",
+			"total": "Total:",
+			"flowerCount": "{count, plural, one {# flower} other {# flowers}}",
+			"generate": "Generate bouquet",
+			"generating": "Generating...",
+			"clear": "Clear",
+			"previewGenerating": "Generating the bouquet preview...",
+			"previewWait": "This may take a few seconds",
+			"previewTitle": "Bouquet preview",
+			"previewHint": "Pick flowers and click “Generate bouquet” to create an AI preview",
+			"previewUnavailable": "The AI preview is not available yet. We will gladly arrange the bouquet from the flowers you picked.",
+			"previewError": "The preview could not be created. Please try again.",
+			"generatedAlt": "Generated bouquet",
+			"generatedCaption": "AI-generated preview of your bouquet"
+		},
+		"blog": {
+			"title": "Blog",
+			"subtitle": "Gardening tips, news and inspiration from our garden centre.",
+			"noPosts": "No results",
+			"readMore": "Read more",
+			"notFound": "Article not found"
+		}
+	}
+}
