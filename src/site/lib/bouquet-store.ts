@@ -9,13 +9,13 @@ export interface BouquetProduct {
 	id: string;
 	name: string;
 	slug: string;
-	thumbnail?: { url: string; alt?: string } | null;
+	thumbnail?: { url: string; alt?: string | null } | null;
 	pricing?: {
 		priceRange?: {
-			start?: { gross?: { amount: number; currency: string } } | null;
+			start?: { gross?: { amount: number; currency: string } | null } | null;
 		} | null;
 	} | null;
-	variants?: Array<{ id: string; name?: string }> | null;
+	variants?: Array<{ id: string; name?: string | null }> | null;
 }
 
 export interface SelectedFlower {
@@ -23,10 +23,22 @@ export interface SelectedFlower {
 	quantity: number;
 }
 
+/** Why the last generation produced no image (shown in the preview column). */
+export type BouquetNotice = "unavailable" | "error" | null;
+
+/** Response of POST /api/generate-bouquet. */
+export interface GenerateBouquetResponse {
+	image: string | null;
+	/** False while the AI integration is not configured (no GEMINI_API_KEY). */
+	available: boolean;
+	message?: string;
+}
+
 interface BouquetState {
 	bouquetFlowers: SelectedFlower[];
 	generatedBouquetImage: string | null;
 	isGenerating: boolean;
+	notice: BouquetNotice;
 	addFlowerToBouquet: (product: BouquetProduct) => void;
 	removeFlowerFromBouquet: (productId: string) => void;
 	updateFlowerQuantity: (productId: string, quantity: number) => void;
@@ -38,12 +50,18 @@ interface BouquetState {
 // Store
 // ============================================================================
 
+/**
+ * Bouquet builder state. Persisted to localStorage ("bouquet-storage", only
+ * the picked flowers); `skipHydration` keeps the server render and the first
+ * client render identical — the builder rehydrates after mount.
+ */
 export const useBouquetStore = create<BouquetState>()(
 	persist(
 		(set, get) => ({
 			bouquetFlowers: [],
 			generatedBouquetImage: null,
 			isGenerating: false,
+			notice: null,
 
 			addFlowerToBouquet: (product) =>
 				set((state) => {
@@ -76,7 +94,7 @@ export const useBouquetStore = create<BouquetState>()(
 				const { bouquetFlowers } = get();
 				if (bouquetFlowers.length === 0) return;
 
-				set({ isGenerating: true });
+				set({ isGenerating: true, notice: null });
 
 				try {
 					const response = await fetch("/api/generate-bouquet", {
@@ -95,16 +113,20 @@ export const useBouquetStore = create<BouquetState>()(
 						throw new Error(`Failed to generate bouquet: ${response.status}`);
 					}
 
-					const data = (await response.json()) as { image: string | null; message: string };
-					set({ generatedBouquetImage: data.image });
+					const data = (await response.json()) as GenerateBouquetResponse;
+					set({
+						generatedBouquetImage: data.image,
+						notice: data.image ? null : data.available === false ? "unavailable" : "error",
+					});
 				} catch (error) {
 					console.error("Error generating bouquet:", error);
+					set({ notice: "error" });
 				} finally {
 					set({ isGenerating: false });
 				}
 			},
 
-			clearBouquet: () => set({ bouquetFlowers: [], generatedBouquetImage: null }),
+			clearBouquet: () => set({ bouquetFlowers: [], generatedBouquetImage: null, notice: null }),
 		}),
 		{
 			name: "bouquet-storage",

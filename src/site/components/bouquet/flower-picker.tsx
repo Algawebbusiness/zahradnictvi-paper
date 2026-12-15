@@ -2,15 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Plus, Loader2 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Loader2, Plus } from "lucide-react";
 import { Button } from "@/ui/components/ui/button";
-import { type BouquetProduct, useBouquetStore } from "@/stores/bouquet-store";
+import { type BouquetProduct, useBouquetStore } from "@/site/lib/bouquet-store";
+import { formatFlowerPrice } from "./format";
 
 export function FlowerPicker() {
+	const t = useTranslations("site.bouquet");
+	const locale = useLocale();
 	const { channel } = useParams<{ channel?: string }>();
 	const [products, setProducts] = useState<BouquetProduct[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
+	const [hasError, setHasError] = useState(false);
 	const addFlowerToBouquet = useBouquetStore((s) => s.addFlowerToBouquet);
 
 	useEffect(() => {
@@ -18,18 +22,17 @@ export function FlowerPicker() {
 
 		const fetchProducts = async () => {
 			setIsLoading(true);
-			setError(null);
+			setHasError(false);
 
 			try {
 				const response = await fetch(`/api/flowers?channel=${encodeURIComponent(channel)}`);
 				if (!response.ok) {
 					throw new Error(`Failed to fetch: ${response.status}`);
 				}
-				const data = (await response.json()) as BouquetProduct[];
-				setProducts(data);
+				setProducts((await response.json()) as BouquetProduct[]);
 			} catch (err) {
 				console.error("Error fetching flowers:", err);
-				setError("Nepodařilo se načíst květiny");
+				setHasError(true);
 			} finally {
 				setIsLoading(false);
 			}
@@ -42,23 +45,21 @@ export function FlowerPicker() {
 		return (
 			<div className="flex items-center justify-center py-12">
 				<Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-				<span className="ml-2 text-sm text-muted-foreground">Načítání květin...</span>
+				<span className="ml-2 text-sm text-muted-foreground">{t("loading")}</span>
 			</div>
 		);
 	}
 
-	if (error) {
+	if (hasError) {
 		return (
 			<div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-center text-sm text-destructive">
-				{error}
+				{t("loadError")}
 			</div>
 		);
 	}
 
 	if (products.length === 0) {
-		return (
-			<div className="py-8 text-center text-sm text-muted-foreground">Žádné květiny k dispozici</div>
-		);
+		return <div className="py-8 text-center text-sm text-muted-foreground">{t("noProducts")}</div>;
 	}
 
 	return (
@@ -75,7 +76,7 @@ export function FlowerPicker() {
 								{/* eslint-disable-next-line @next/next/no-img-element */}
 								<img
 									src={product.thumbnail.url}
-									alt={product.thumbnail.alt ?? product.name}
+									alt={product.thumbnail.alt || product.name}
 									className="h-full w-full object-cover transition-transform group-hover:scale-105"
 								/>
 							</div>
@@ -86,16 +87,16 @@ export function FlowerPicker() {
 							<p className="truncate text-sm font-medium">{product.name}</p>
 							{price && (
 								<p className="text-xs text-muted-foreground">
-									{price.amount.toLocaleString("cs-CZ")} {price.currency}
+									{formatFlowerPrice(price.amount, price.currency, locale)}
 								</p>
 							)}
 						</div>
 						<Button
 							variant="default"
 							size="icon"
-							className="absolute bottom-2 right-2 h-8 w-8 opacity-0 transition-opacity group-hover:opacity-100"
+							className="absolute right-2 bottom-2 h-8 w-8 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
 							onClick={() => addFlowerToBouquet(product)}
-							aria-label={`Přidat ${product.name} do kytice`}
+							aria-label={t("addFlower", { name: product.name })}
 						>
 							<Plus className="h-4 w-4" />
 						</Button>
