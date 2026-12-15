@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { ProductListPaginatedDocument } from "@/gql/graphql";
 import { executePublicGraphQL } from "@/lib/graphql";
 import { getPaginatedListVariables } from "@/lib/utils";
@@ -7,10 +8,11 @@ import { CategoryHero, transformToProductCard } from "@/ui/components/plp";
 import { buildSortVariables, buildFilterVariables } from "@/ui/components/plp/filter-utils";
 import { resolveCategorySlugsToIds } from "@/ui/components/plp/filter-utils.server";
 import { ProductsPageClient } from "./products-client";
+import { brandConfig } from "@/config/brand";
 
 export const metadata = {
-	title: "Products · Saleor Storefront example",
-	description: "All products in Saleor Storefront example",
+	title: "Products",
+	description: `All products in ${brandConfig.siteName}`,
 };
 
 type PageProps = {
@@ -32,18 +34,19 @@ type PageProps = {
  */
 export default async function Page(props: PageProps) {
 	const params = await props.params;
+	const t = await getTranslations("product");
 
 	const breadcrumbs = [
-		{ label: "Home", href: `/${params.channel}` },
-		{ label: "Products", href: `/${params.channel}/products` },
+		{ label: t("home"), href: `/${params.channel}` },
+		{ label: t("products"), href: `/${params.channel}/products` },
 	];
 
 	return (
 		<>
 			{/* Static shell - renders immediately */}
 			<CategoryHero
-				title="All Products"
-				description="Discover our full collection of premium products."
+				title={t("allProducts")}
+				description={t("allProductsDescription")}
 				breadcrumbs={breadcrumbs}
 			/>
 			{/* Dynamic content - streams in via Suspense */}
@@ -125,8 +128,8 @@ function ProductsGridSkeleton() {
 			<div className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
 				{Array.from({ length: 6 }).map((_, i) => (
 					<div key={i} className="animate-pulse">
-						{/* Matches ProductCard: aspect-[3/4] rounded-xl */}
-						<div className="mb-4 aspect-[3/4] rounded-xl bg-muted" />
+						{/* Matches ProductCard: aspect-3/4 rounded-xl */}
+						<div className="mb-4 aspect-3/4 rounded-xl bg-muted" />
 						<div className="space-y-1.5">
 							<div className="h-4 w-3/4 rounded bg-muted" />
 							<div className="h-4 w-1/2 rounded bg-muted" />

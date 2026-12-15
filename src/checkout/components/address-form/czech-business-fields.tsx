@@ -2,7 +2,7 @@
 
 import { useState, type FC } from "react";
 import { Building } from "lucide-react";
-import { useTranslations } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import { FieldError } from "@/checkout/views/saleor-checkout/address-form-fields";
 import { Input } from "@/ui/components/ui/input";
 import { Label } from "@/ui/components/ui/label";
@@ -67,7 +67,7 @@ export const CzechBusinessFields: FC<CzechBusinessFieldsProps> = ({
 					{t("ico")}
 				</Label>
 				<div className="relative">
-					<Building className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+					<Building className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 					<Input
 						id="ico"
 						placeholder={t("icoPlaceholder")}
@@ -89,7 +89,7 @@ export const CzechBusinessFields: FC<CzechBusinessFieldsProps> = ({
 					<span className="ml-1 font-normal text-muted-foreground">{tc("optional")}</span>
 				</Label>
 				<div className="relative">
-					<Building className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+					<Building className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 					<Input
 						id="dic"
 						placeholder={t("dicPlaceholder")}

@@ -38,8 +38,9 @@ if (!schemaUrl) {
 const config: CodegenConfig = {
 	overwrite: true,
 	schema: schemaUrl,
-	// Storefront GraphQL queries - add new queries here
-	documents: "src/graphql/**/*.graphql",
+	// Storefront GraphQL queries - add new queries here. Shop-only documents go in
+	// the site layer (src/site/graphql/); prefix their operation names with `Site`.
+	documents: ["src/graphql/**/*.graphql", "src/site/graphql/**/*.graphql"],
 	generates: {
 		// Output directory for generated types (DO NOT EDIT MANUALLY)
 		"src/gql/": {
@@ -48,6 +49,8 @@ const config: CodegenConfig = {
 			config: {
 				documentMode: "string",
 				useTypeImports: true,
+				// codegen 6+ defaults to string-literal unions; the app uses enums as values.
+				enumType: "native",
 				strictScalars: true,
 				scalars: {
 					Date: "string",

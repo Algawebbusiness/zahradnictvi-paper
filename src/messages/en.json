@@ -36,7 +36,9 @@
 		"orders": "Orders",
 		"addresses": "Addresses",
 		"settings": "Settings",
-		"signOut": "Sign out"
+		"signOut": "Sign out",
+		"openMenu": "Open menu",
+		"navigationMenu": "Navigation menu"
 	},
 	"auth": {
 		"welcomeBack": "Welcome Back",
@@ -80,7 +82,10 @@
 		"passwordMinPlaceholder": "Minimum 8 characters…",
 		"reenterPassword": "Re-enter your password",
 		"hidePassword": "Hide password",
-		"showPassword": "Show password"
+		"showPassword": "Show password",
+		"passwordMismatch": "Passwords do not match",
+		"accountExists": "An account with this email already exists. Please sign in instead.",
+		"failedCreateAccount": "Failed to create account"
 	},
 	"cart": {
 		"yourBag": "Your Bag",
@@ -118,17 +123,28 @@
 		"allProducts": "All Products",
 		"browseAll": "Browse All",
 		"filters": "Filters",
-		"sortBy": "Sort by",
+		"sortBy": "Sort",
 		"price": "Price",
+		"priceRange": "Price Range",
+		"priceLowToHigh": "Price: Low to High",
+		"priceHighToLow": "Price: High to Low",
 		"name": "Name",
 		"newest": "Newest",
+		"featured": "Featured",
+		"bestSelling": "Best Selling",
 		"category": "Category",
+		"color": "Color",
+		"size": "Size",
 		"collection": "Collection",
 		"noProductsFound": "No products found",
 		"products": "Products",
+		"productCount": "{count, plural, one {# product} other {# products}}",
 		"productList": "Product list",
 		"allProductsDescription": "Discover our full collection of premium products.",
-		"home": "Home"
+		"home": "Home",
+		"clearAllFilters": "Clear all filters ({count})",
+		"clearAll": "Clear all",
+		"removeFilter": "Remove {value} filter"
 	},
 	"search": {
 		"placeholder": "Search products...",
@@ -358,126 +374,39 @@
 		"careers": "Careers",
 		"press": "Press"
 	},
+	"blog": {
+		"title": "Blog",
+		"subtitle": "Latest articles and news from our store.",
+		"readMore": "Read more",
+		"publishedOn": "Published on {date}",
+		"by": "by {author}",
+		"noPosts": "No blog posts yet.",
+		"noPostsDescription": "Check back later for new articles.",
+		"backToBlog": "Back to blog",
+		"home": "Home"
+	},
+	"oauth": {
+		"authorizationError": "Authorization Error",
+		"contactDeveloper": "If you believe this is an error, contact the application developer.",
+		"authorize": "Authorize {client}",
+		"wantsAccess": "{client} wants to access your account",
+		"willBeAbleTo": "This application will be able to:",
+		"email": "Email",
+		"password": "Password",
+		"signInAuthorize": "Sign in & Authorize",
+		"byAuthorizing": "By authorizing, you allow {client} to access the permissions listed above.",
+		"unverifiedApp": "Unverified app",
+		"statedName": "It calls itself “{name}”. The store has not verified this name or logo.",
+		"publishedBy": "Its description is published on {host}. Only that domain is confirmed.",
+		"clientIdUrl": "Identifier (the address its description was read from):",
+		"redirectsTo": "After you approve, the access goes to",
+		"deviceApp": "an app on this computer ({target})",
+		"deviceWarning": "The domain above cannot confirm which app on this computer receives the access. Continue only if you started this sign-in yourself just now.",
+		"otherDomainWarning": "The access goes to {target}, not to {host} itself. Continue only if you expect that."
+	},
 	"pagination": {
 		"previous": "Previous",
 		"next": "Next",
 		"page": "Page {page} of {total}"
-	},
-	"hero": {
-		"deliverJoy": "We deliver joy",
-		"fragrantLilies": "Fragrant lilies of the valley to your door",
-		"viewLilies": "View lilies",
-		"funeralArrangements": "Funeral arrangements by your wish",
-		"browseOffer": "Browse offer",
-		"specialOccasions": "Special occasions",
-		"surpriseLovedOnes": "Surprise your loved ones",
-		"bloomMonuments": "We bloom monuments",
-		"discoverFloristry": "Discover floristry"
-	},
-	"categories": {
-		"shopByCategory": "Shop by category",
-		"lilies": "Lilies",
-		"houseplants": "Houseplants",
-		"gifts": "Gifts",
-		"special": "Special"
-	},
-	"occasions": {
-		"shopByOccasion": "Shop by occasion",
-		"wedding": "Wedding",
-		"birthday": "Birthday",
-		"anniversary": "Anniversary",
-		"sympathy": "Sympathy"
-	},
-	"faq": {
-		"title": "Frequently asked questions",
-		"delivery": {
-			"question": "How fast do you deliver?",
-			"answer": "Orders placed before 2 PM are delivered the same day in Olomouc area. Other locations 1-2 business days."
-		},
-		"freshness": {
-			"question": "How do you guarantee flower freshness?",
-			"answer": "All flowers are sourced directly from growers and processed on delivery day. We guarantee freshness for at least 7 days."
-		},
-		"returns": {
-			"question": "Can I return flowers?",
-			"answer": "If you are not satisfied with the quality, contact us within 24 hours of delivery and we will resolve it — exchange or refund."
-		},
-		"payment": {
-			"question": "What payment methods do you accept?",
-			"answer": "We accept credit cards, bank transfers and cash on delivery. Everything is secured with SSL encryption."
-		},
-		"custom": {
-			"question": "Can you create a custom bouquet?",
-			"answer": "Of course! Contact us with your ideas and we will create a bouquet exactly to your wishes."
-		}
-	},
-	"testimonials": {
-		"title": "Happy customers",
-		"review1": {
-			"name": "Marie Nováková",
-			"review": "Beautiful fresh flowers, fast delivery. I order regularly and have never been disappointed."
-		},
-		"review2": {
-			"name": "Jan Dvořák",
-			"review": "I surprised my wife with a bouquet for our anniversary. She was delighted! The flowers lasted over a week."
-		},
-		"review3": {
-			"name": "Petra Svobodová",
-			"review": "The funeral arrangement was beautiful and dignified. Thank you for the sensitive approach and quick handling."
-		}
-	},
-	"about": {
-		"title": "About Zahradnictví Hnojice",
-		"description": "We are a family garden center with a long tradition. We grow and arrange flowers with love and care to bring joy to your every day.",
-		"learnMore": "Learn more",
-		"localGrower": "Local grower",
-		"localGrowerDesc": "Our own greenhouses and gardens",
-		"location": "Hnojice",
-		"locationRegion": "Olomouc region",
-		"openingHours": "Opening hours",
-		"openingHoursValue": "Mon-Fri 8:00-17:00",
-		"contact": "Contact",
-		"contactValue": "+420 585 123 456"
-	},
-	"trustBadges": {
-		"sameDayDelivery": "Same day delivery",
-		"ordersBefore14": "Orders before 2 PM",
-		"freshnessGuarantee": "Freshness guarantee",
-		"satisfactionGuaranteed": "100% satisfaction guaranteed",
-		"securePayment": "Secure payment",
-		"sslEncryption": "SSL encryption",
-		"support247": "24/7 support",
-		"hereForYou": "We are here for you"
-	},
-	"home": {
-		"featured": "Featured",
-		"viewAll": "View all"
-	},
-	"bouquet": {
-		"title": "Create your own bouquet",
-		"subtitle": "Select flowers from our offer and create your own bouquet with AI visualization",
-		"selectFlowers": "Select flowers",
-		"yourBouquet": "Your bouquet",
-		"aiPreview": "AI visualization",
-		"add": "Add",
-		"total": "Total",
-		"generatePreview": "AI Preview",
-		"generating": "Generating...",
-		"addToCart": "Add to cart",
-		"clearBouquet": "Clear bouquet",
-		"emptyState": "Select flowers to start creating your bouquet",
-		"emptyPreview": "Select flowers and click \"AI Preview\" to generate a bouquet visualization",
-		"noProducts": "No products available",
-		"perPiece": "per piece",
-		"addedToCart": "Bouquet added to cart",
-		"flowersAdded": "flowers added",
-		"cartError": "Error adding to cart"
-	},
-	"blog": {
-		"title": "Our blog",
-		"subtitle": "Tips, guides and news from the world of flowers and gardening",
-		"noPosts": "No articles yet.",
-		"readMore": "Read more",
-		"backToBlog": "Back to blog"
 	}
 }

@@ -1,0 +1,30 @@
+# Products offered in the bouquet builder (GET /api/flowers).
+query SiteBouquetFlowers($first: Int!, $channel: String!) {
+	products(first: $first, channel: $channel) {
+		edges {
+			node {
+				id
+				name
+				slug
+				thumbnail(size: 512, format: WEBP) {
+					url
+					alt
+				}
+				pricing {
+					priceRange {
+						start {
+							gross {
+								amount
+								currency
+							}
+						}
+					}
+				}
+				variants {
+					id
+					name
+				}
+			}
+		}
+	}
+}

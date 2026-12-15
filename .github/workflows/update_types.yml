@@ -21,22 +21,18 @@ jobs:
           echo "has_schema=$(echo $latest_release | jq -e '.assets[] | select(.name == "schema.graphql") | length > 0')" >> "$GITHUB_OUTPUT"
 
       - name: Check for schema.graphql in the latest Saleor release
-        id: check_schema
         run: |
           if [[ "${{ steps.release.outputs.has_schema }}" == "true" ]]; then
             echo "schema.graphql is attached to the ${{ steps.release.outputs.tag }} release, updating..."
-            echo "skip=false" >> "$GITHUB_OUTPUT"
           else
-            echo "schema.graphql is not attached to the ${{ steps.release.outputs.tag }} release, skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "schema.graphql is not attached to the ${{ steps.release.outputs.tag }} release, exiting..."
+            exit 1
           fi
 
       - name: Checkout repository
-        if: steps.check_schema.outputs.skip == 'false'
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Download schema.graphql
-        if: steps.check_schema.outputs.skip == 'false'
         run: |
           curl --output schema.graphql \
             --url ${{ steps.release.outputs.schema_url }} \
@@ -44,44 +40,30 @@ jobs:
             --header "Accept: application/octet-stream" \
             --location
 
-      - name: Get PNPM version from package.json
-        if: steps.check_schema.outputs.skip == 'false'
-        id: pnpm-version
-        run: echo "pnpm_version=$(cat package.json | jq '.engines.pnpm' | sed -E 's/[^0-9.]//g')" >> $GITHUB_OUTPUT
-
+      # pnpm version comes from package.json "packageManager".
       - name: Install PNPM
-        if: steps.check_schema.outputs.skip == 'false'
-        uses: pnpm/action-setup@v2
-        with:
-          version: ${{ steps.pnpm-version.outputs.pnpm_version }}
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - name: Setup Node
-        if: steps.check_schema.outputs.skip == 'false'
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: package.json
+          node-version-file: ".nvmrc"
           cache: "pnpm"
 
       - name: Install dependencies
-        if: steps.check_schema.outputs.skip == 'false'
         run: pnpm --version && pnpm install --frozen-lockfile
 
       - name: Run `pnpm generate`
-        if: steps.check_schema.outputs.skip == 'false'
         id: generate-schema-from-file
         run: pnpm generate
 
       - name: Remove schema
-        if: steps.check_schema.outputs.skip == 'false'
         run: rm -f schema.graphql
 
       - name: Show changed files
-        if: steps.check_schema.outputs.skip == 'false'
         run: git status
 
       - name: Create Pull Request
-        if: steps.check_schema.outputs.skip == 'false'
-        uses: peter-evans/create-pull-request@v5
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: update-schema
           commit-message: "Update schema to Saleor ${{ steps.release.outputs.tag }}"

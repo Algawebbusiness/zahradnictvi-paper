@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { useSaleorAuthContext } from "@saleor/auth-sdk/react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/ui/components/ui/button";
 import { Input } from "@/ui/components/ui/input";
 import { Label } from "@/ui/components/ui/label";
@@ -15,6 +16,7 @@ export function LoginMode() {
 	const router = useRouter();
 	const params = useParams<{ channel: string }>();
 	const { signIn } = useSaleorAuthContext();
+	const t = useTranslations("auth");
 
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -29,12 +31,12 @@ export function LoginMode() {
 		setError("");
 
 		if (!email || !EMAIL_RE.test(email)) {
-			setError("Please enter a valid email address");
+			setError(t("invalidEmail"));
 			return;
 		}
 
 		if (!password) {
-			setError("Please enter your password");
+			setError(t("passwordRequired"));
 			return;
 		}
 
@@ -48,11 +50,7 @@ export function LoginMode() {
 				const isInvalidCredentials =
 					err.message?.toLowerCase().includes("invalid") ||
 					err.message?.toLowerCase().includes("credentials");
-				setError(
-					isInvalidCredentials
-						? "Invalid email or password. Please try again."
-						: err.message || "Sign in failed",
-				);
+				setError(isInvalidCredentials ? t("invalidCredentials") : err.message || t("signInFailed"));
 				return;
 			}
 
@@ -61,7 +59,7 @@ export function LoginMode() {
 				router.refresh();
 			}
 		} catch {
-			setError("An error occurred. Please try again.");
+			setError(t("errorOccurred"));
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -72,7 +70,7 @@ export function LoginMode() {
 		setResetMessage("");
 
 		if (!email || !EMAIL_RE.test(email)) {
-			setError("Please enter a valid email address first");
+			setError(t("enterEmailFirst"));
 			return;
 		}
 
@@ -95,16 +93,14 @@ export function LoginMode() {
 			};
 
 			if (data.errors?.length) {
-				setError(data.errors[0].message || "Failed to send reset link");
+				setError(data.errors[0].message || t("failedResetLink"));
 				return;
 			}
 
 			setResetEmailSent(true);
-			setResetMessage(
-				`If an account exists for ${email}, a password reset link has been sent. Note: You can only request one reset link every 15 minutes.`,
-			);
+			setResetMessage(t("resetEmailSent", { email }));
 		} catch {
-			setError("An error occurred. Please try again.");
+			setError(t("errorOccurred"));
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -112,23 +108,23 @@ export function LoginMode() {
 
 	return (
 		<div className="mx-auto my-16 w-full max-w-md">
-			<div className="rounded-lg border border-border bg-card p-8 shadow-sm">
+			<div className="rounded-lg border border-border bg-card p-8 shadow-xs">
 				<div className="mb-6 text-center">
-					<h1 className="text-2xl font-semibold">Welcome Back</h1>
+					<h1 className="text-2xl font-semibold">{t("welcomeBack")}</h1>
 					<p className="mt-2 text-sm text-muted-foreground">
-						Don&apos;t have an account?{" "}
+						{t("noAccount")}{" "}
 						<Link
 							href={`/${params.channel}/signup`}
 							className="font-medium text-foreground underline underline-offset-2 hover:no-underline"
 						>
-							Sign up
+							{t("signUp")}
 						</Link>
 					</p>
 				</div>
 
 				<form onSubmit={handleLogin} className="space-y-4">
 					{error && (
-						<div role="alert" className="bg-destructive/10 rounded-md p-3 text-sm text-destructive">
+						<div role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
 							{error}
 						</div>
 					)}
@@ -141,10 +137,10 @@ export function LoginMode() {
 
 					<div className="space-y-1.5">
 						<Label htmlFor="email" className="text-sm font-medium">
-							Email address
+							{t("email")}
 						</Label>
 						<div className="relative">
-							<Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+							<Mail className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 							<Input
 								id="email"
 								type="email"
@@ -164,25 +160,25 @@ export function LoginMode() {
 
 					<div className="space-y-1.5">
 						<Label htmlFor="password" className="text-sm font-medium">
-							Password
+							{t("password")}
 						</Label>
 						<div className="relative">
-							<Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+							<Lock className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 							<Input
 								id="password"
 								type={showPassword ? "text" : "password"}
-								placeholder="Enter your password"
+								placeholder={t("enterPassword")}
 								autoComplete="current-password"
 								value={password}
 								onChange={(e) => setPassword(e.target.value)}
-								className="h-12 pl-10 pr-10"
+								className="h-12 pr-10 pl-10"
 								required
 							/>
 							<button
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
-								aria-label={showPassword ? "Hide password" : "Show password"}
-								className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+								aria-label={showPassword ? t("hidePassword") : t("showPassword")}
+								className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
 							>
 								{showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
 							</button>
@@ -196,12 +192,12 @@ export function LoginMode() {
 							disabled={isSubmitting}
 							className="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground hover:no-underline disabled:opacity-50"
 						>
-							{resetEmailSent ? "Resend link?" : "Forgot password?"}
+							{resetEmailSent ? t("resendLink") : t("forgotPassword")}
 						</button>
 					</div>
 
 					<Button type="submit" disabled={isSubmitting} className="h-12 w-full text-base font-semibold">
-						{isSubmitting ? "Signing in…" : "Sign In"}
+						{isSubmitting ? t("signingIn") : t("signIn")}
 					</Button>
 				</form>
 			</div>

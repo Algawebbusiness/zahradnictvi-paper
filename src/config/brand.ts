@@ -1,8 +1,10 @@
 /**
  * Brand Configuration
  *
- * Centralized branding settings for the storefront.
- * Update these values when customizing for a new store.
+ * Centralized branding settings for the storefront. The values come from the
+ * site layer: set them in `src/site/config.ts` (`brand`), not here — this
+ * file is core and a shop fork must not edit it (docs/SITES.md). Defaults live
+ * in `src/lib/site/defaults.ts`.
  *
  * @example
  * ```tsx
@@ -13,41 +15,9 @@
  * ```
  */
 
-export const brandConfig = {
-	/** Site name used in titles, metadata, and headers */
-	siteName: "Zahradnictví Hnojice",
+import { siteConfig } from "@/lib/site/config";
 
-	/** Legal entity name for copyright notices */
-	copyrightHolder: "Zahradnictví Hnojice",
-
-	/** Organization name for structured data (JSON-LD) */
-	organizationName: "Zahradnictví Hnojice",
-
-	/** Default brand name for products without a brand */
-	defaultBrand: "Zahradnictví Hnojice",
-
-	/** Tagline/description for the store */
-	tagline: "Čerstvé květiny a rostliny od lokálních pěstitelů. Doručení po celé ČR.",
-
-	/** Homepage meta description */
-	description: "Čerstvé květiny, kytice a rostliny od lokálních pěstitelů. Široký výběr pro každou příležitost. Doručení po celé ČR.",
-
-	/** Logo aria-label for accessibility */
-	logoAriaLabel: "Zahradnictví Hnojice",
-
-	/** Title template - %s will be replaced with page title */
-	titleTemplate: "%s | Zahradnictví Hnojice",
-
-	/** Social media handles */
-	social: {
-		/** Twitter/X handle (without @) - set to null to disable */
-		twitter: null as string | null,
-		/** Instagram handle (without @) - set to null to disable */
-		instagram: null as string | null,
-		/** Facebook page URL - set to null to disable */
-		facebook: "https://www.facebook.com/zahradnictvihnojice" as string | null,
-	},
-} as const;
+export const brandConfig = siteConfig.brand;
 
 /**
  * Helper to format page title using brand template.
