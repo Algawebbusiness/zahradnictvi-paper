@@ -9,7 +9,14 @@ import { parseEditorJSToText } from "@/lib/editorjs";
  * src/site/next.config.mjs while PAYLOAD_API_URL is unset.
  */
 export const BLOG_PAGE_TYPE_SLUG = "blog";
-const POSTS_PER_PAGE = 20;
+export const POSTS_PER_PAGE = 20;
+/**
+ * Saleor pages of every type are fetched and filtered to the blog type here
+ * (the public API filters page types by ID only), so the listing walks the
+ * newest pages in batches until it has POSTS_PER_PAGE posts.
+ */
+const PAGE_BATCH_SIZE = 100;
+const MAX_PAGE_BATCHES = 5;
 
 export interface BlogPostSummary {
 	id: string;
@@ -26,32 +33,47 @@ export function blogExcerpt(content: string | null | undefined, maxLength = 160)
 	return `${text.slice(0, maxLength).trimEnd()}...`;
 }
 
+function fetchPageBatch(after: string | null) {
+	return executePublicGraphQL(SitePageListDocument, {
+		variables: { first: PAGE_BATCH_SIZE, after },
+		revalidate: 300,
+	});
+}
+
 /** Newest blog posts. Cached (tag `blog-pages`, the same tag the shop used before). */
 export async function getBlogPosts(): Promise<BlogPostSummary[]> {
 	"use cache";
 	cacheLife("minutes");
 	cacheTag("blog-pages");
 
-	const result = await executePublicGraphQL(SitePageListDocument, {
-		variables: { first: POSTS_PER_PAGE },
-		revalidate: 300,
-	});
+	const posts: BlogPostSummary[] = [];
+	let after: string | null = null;
 
-	if (!result.ok) {
-		console.error("[Blog] Failed to fetch pages:", result.error.message);
-		return [];
+	for (let batch = 0; batch < MAX_PAGE_BATCHES && posts.length < POSTS_PER_PAGE; batch++) {
+		const result = await fetchPageBatch(after);
+
+		if (!result.ok) {
+			console.error("[Blog] Failed to fetch pages:", result.error.message);
+			break;
+		}
+
+		for (const { node: page } of result.data.pages?.edges ?? []) {
+			if (page.pageType.slug !== BLOG_PAGE_TYPE_SLUG) continue;
+			posts.push({
+				id: page.id,
+				slug: page.slug,
+				title: page.title,
+				created: page.created,
+				excerpt: blogExcerpt(page.content),
+			});
+		}
+
+		const pageInfo = result.data.pages?.pageInfo;
+		if (!pageInfo?.hasNextPage || !pageInfo.endCursor) break;
+		after = pageInfo.endCursor;
 	}
 
-	return (result.data.pages?.edges ?? [])
-		.map(({ node }) => node)
-		.filter((page) => page.pageType.slug === BLOG_PAGE_TYPE_SLUG)
-		.map((page) => ({
-			id: page.id,
-			slug: page.slug,
-			title: page.title,
-			created: page.created,
-			excerpt: blogExcerpt(page.content),
-		}));
+	return posts.slice(0, POSTS_PER_PAGE);
 }
 
 /** One blog post, or null when it does not exist or is not of the blog page type. */

@@ -17,12 +17,7 @@ export async function generateMetadata(props: { params: Promise<{ channel: strin
 }
 
 export default async function SiteBlogListPage() {
-	const [posts, t, tBlog, locale] = await Promise.all([
-		getBlogPosts(),
-		getTranslations("site.blog"),
-		getTranslations("blog"),
-		getLocale(),
-	]);
+	const [posts, t, locale] = await Promise.all([getBlogPosts(), getTranslations("site.blog"), getLocale()]);
 
 	return (
 		<div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -43,7 +38,7 @@ export default async function SiteBlogListPage() {
 							date={post.created}
 							excerpt={post.excerpt}
 							locale={locale}
-							readMoreLabel={tBlog("readMore")}
+							readMoreLabel={t("readMore")}
 						/>
 					))}
 				</div>

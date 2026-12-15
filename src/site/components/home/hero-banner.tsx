@@ -25,7 +25,7 @@ export const heroBanners: BannerItem[] = [
 		image: "/site/images/hero/konvalinky.avif",
 		imagePosition: "center 25%",
 		ctaLabelKey: "viewLilies",
-		ctaHref: "/products?category=konvalinky",
+		ctaHref: "/products?categories=konvalinky",
 	},
 	{
 		id: "2",
@@ -33,7 +33,7 @@ export const heroBanners: BannerItem[] = [
 		image: "/site/images/hero/smutecni-vazba.jpg",
 		imagePosition: "center 30%",
 		ctaLabelKey: "browseOffer",
-		ctaHref: "/products?category=smutecni",
+		ctaHref: "/products?categories=smutecni",
 	},
 	{
 		id: "3",
