@@ -27,6 +27,9 @@ export const Root = ({ saleorApiUrl }: { saleorApiUrl: string }) => {
 
 		return createClient({
 			url: saleorApiUrl,
+			// urql 5 sends short queries as GET by default; Saleor answers GET with
+			// its Playground HTML instead of data (checkout then has no countries).
+			preferGetMethod: false,
 			suspense: true,
 			requestPolicy: "cache-first",
 			// Saleor answers GraphQL GET requests with the Playground HTML; urql 5 sends short queries as GET by default.
