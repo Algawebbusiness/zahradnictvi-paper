@@ -1,4 +1,3 @@
-/* eslint-disable no-restricted-imports -- (site) route groups are site layer (docs/SITES.md § 2); the core boundary rule does not exempt them yet. */
 import { NextResponse } from "next/server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { BOUQUET_AI_IMPLEMENTED, parseGenerateBouquetBody } from "@/site/lib/generate-bouquet";

@@ -92,14 +92,8 @@ sdílí jeden rate-limit bucket `unknown`, i pro přihlášení a reset hesla), 
 
 ## Výjimky z driftu
 
-`src/site/core-drift-allow.txt`:
-
-- `src/checkout/root.tsx`, `src/lib/auth/auth-provider.tsx`: `preferGetMethod: false` u obou urql klientů. Chyba šablony:
-  urql 5 posílá krátké dotazy jako GET a Saleor na GET odpoví HTML Playgroundem. Checkout pak nenabídne žádnou zemi a nejde dokončit.
-  Po opravě v šabloně záznamy smaž (`site:drift` na zastaralé záznamy upozorní).
-
-Stránky v `(site)` importují `@/site/*` s `eslint-disable no-restricted-imports`, protože hraniční pravidlo ESLint v jádře
-skupiny `(site)` zatím nevyjímá. Návrh pro šablonu: přidat `src/app/**/(site)/**` a `src/app/**/(site-*)/**` do `ignores` v `siteBoundary` (`eslint.config.mjs`).
+Žádné. Oprava urql (`preferGetMethod: false`) je od storefront#5 v šabloně a ESLint pravidlo `siteBoundary` vyjímá
+route skupiny `(site)`, takže stránky v nich importují `@/site/*` bez `eslint-disable`.
 
 ## CI workflowy
 

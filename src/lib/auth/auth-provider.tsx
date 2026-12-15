@@ -71,8 +71,6 @@ const makeUrqlClient = () => {
 		preferGetMethod: false,
 		suspense: true,
 		requestPolicy: "cache-first",
-		// Saleor answers GraphQL GET requests with the Playground HTML; urql 5 sends short queries as GET by default.
-		preferGetMethod: false,
 		fetch: withRetry(authFetch) as typeof fetch,
 		exchanges: [cacheExchange, fetchExchange],
 	});
