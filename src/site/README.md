@@ -8,7 +8,7 @@
 
 - **Název / id:** Zahradnictví Hnojice / `zahradnictvi`
 - **Repozitář:** `Algawebbusiness/zahradnictvi-paper`
-- **Saleor:** `https://saleor-core.sliplane.app/graphql/`, kanál **`zahradnictvi-hnojice`** (CZK)
+- **Saleor:** `https://saleor.algaweb.site/graphql/` (Coolify, od 31. 12. 2026), kanál **`zahradnictvi-hnojice`** (CZK)
 - **Staging:** `https://zahradnictvi.algaweb.site` (Coolify, `Dockerfile` šablony)
 - **Výchozí jazyk:** čeština (`i18n.defaultLocale: "cs"`), angličtina podle `Accept-Language` / přepínače
 
@@ -61,12 +61,14 @@ a pak `BOUQUET_AI_IMPLEMENTED = true`.
 ## Proměnné prostředí
 
 Build args (Next je zapéká do bundlu): `NEXT_PUBLIC_SALEOR_API_URL`, `NEXT_PUBLIC_DEFAULT_CHANNEL=zahradnictvi-hnojice`,
-`NEXT_PUBLIC_STOREFRONT_URL`, **`NEXT_PUBLIC_MEDIA_CDN_ORIGIN=https://saleor-algaweb.s3.amazonaws.com`**
-(část produktových obrázků Saleoru leží na S3; šablona povoluje obrázky jen z vyjmenovaných hostů, bez ní je Next optimalizátor odmítne s 400),
+`NEXT_PUBLIC_STOREFRONT_URL`, **`NEXT_PUBLIC_MEDIA_CDN_ORIGIN=https://media.algaweb.site`**
+(obrázky Saleoru leží na `https://media.algaweb.site`; šablona povoluje obrázky jen z vyjmenovaných hostů, bez ní je Next optimalizátor odmítne s 400),
 volitelně `NEXT_PUBLIC_WEBMCP_ENABLED`, `NEXT_PUBLIC_ZASILKOVNA_API_KEY` a `PAYLOAD_API_URL` (až při přechodu blogu na Payload; pak i za běhu).
 
-Saleor na `saleor-core.sliplane.app` vrací URL médií jako `http://…`. Šablona pro tento host povoluje jen `https`, takže tyto obrázky
-se nezobrazí (nezobrazovaly se ani před adopcí). Oprava patří do Saleoru: veřejná URL přes HTTPS (`PUBLIC_URL` / `ENABLE_SSL` za proxy).
+Obrázky jsou od 31. 12. 2026 v Cloudflare R2 na `https://media.algaweb.site` a Saleor je vrací přes HTTPS.
+
+**Starý web zahradnictvi-hnojice.cz** (Lovable, repozitář `saleor-frontend-forge`) od 31. 12. 2026 neukazuje produkty,
+protože starý Saleor je zastavený. Postup přepojení je na začátku `CLAUDE.md` v jeho složce.
 
 Runtime — navíc oproti šabloně:
 
